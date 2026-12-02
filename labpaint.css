@@ -1,0 +1,11 @@
+/* 実験でペイント（lab-paint-test.html 用）：ぬった面積と使った色 */
+.paint-chip{position:absolute;right:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:#ffffffe8;border:2.5px solid #24222e;border-radius:999px;box-shadow:3px 3px 0 #24222e;font-size:clamp(12px,.9vw,22px)}
+.pc-label{font-weight:900}
+.pc-track{position:relative;width:clamp(90px,9vw,220px);height:clamp(12px,1vw,22px);border:2px solid #24222e;border-radius:999px;background:#f1eee8;overflow:hidden}
+.pc-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a);background-size:clamp(90px,9vw,220px) 100%;transition:width .5s cubic-bezier(.2,.8,.3,1.2)}
+.paint-chip>b{font:700 1.4em Outfit,sans-serif;min-width:2.6em;text-align:right}
+.pc-cols{display:flex;gap:3px}.pc-cols i{width:.9em;height:.9em;border-radius:50%;border:1.5px solid #24222e}
+#pcclear{border:1.5px dashed #24222e;background:#fff;border-radius:999px;padding:4px 10px;font:700 .8em 'Zen Maru Gothic',sans-serif;cursor:pointer;min-height:30px}
+.paint-chip.mile{animation:chip-pop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes chip-pop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media(max-width:680px),(orientation:portrait){.pc-cols,#pcclear,.pc-label{display:none}.paint-chip{right:8px;bottom:8px}}

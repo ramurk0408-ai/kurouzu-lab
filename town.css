@@ -1,0 +1,8 @@
+/* 実験台の町（lab-town-test.html 用）：色がもどった場所のチップ */
+.town-chip{position:absolute;right:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px;background:#ffffffe6;border:2.5px solid #24222e;border-radius:999px;box-shadow:3px 3px 0 #24222e;pointer-events:none;font-size:clamp(11px,.85vw,20px)}
+.town-chip b{font-weight:900;margin-right:2px}
+.town-chip span{padding:2px 9px;border:2px solid #24222e;border-radius:999px;font-weight:900;background:#e6e4ea;color:#8a86a0}
+.town-chip span.on{background:var(--c);color:#24222e;animation:num-punch .4s cubic-bezier(.2,.9,.3,1.5)}
+.town-chip i{font:700 1.3em Outfit,sans-serif;font-style:normal;margin-left:2px}
+@keyframes num-punch{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+@media(max-width:680px),(orientation:portrait){.town-chip b,.town-chip span:not(.on){display:none}}

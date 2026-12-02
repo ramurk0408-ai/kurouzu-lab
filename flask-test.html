@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>黒渦フラスコ（パズル試作）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 黒渦フラスコ：落として反応させるパズル。スプラッシュの見た目 */
+:root{--ink:#24222e;--sub:#5e5b6c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 "Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--page-splat) center/cover no-repeat,#fffefb;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(200px,22vw) minmax(0,1fr) minmax(200px,22vw);gap:14px;padding:14px}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+h1{margin:0;font-size:clamp(22px,1.8vw,44px);font-weight:900;line-height:1.1}
+h1 small{display:block;font-size:.45em;color:#e8247a;letter-spacing:.1em}
+.score{display:flex;justify-content:space-between;align-items:baseline}
+.score b{font:700 clamp(28px,2.4vw,60px) Outfit,sans-serif}
+.score span{font-weight:900;color:var(--sub)}
+.best{font-size:clamp(12px,.9vw,20px);color:var(--sub);font-weight:700}
+.next{display:flex;align-items:center;gap:12px;font-weight:900}
+.next canvas{width:clamp(56px,4.5vw,110px);height:clamp(56px,4.5vw,110px);border:2px dashed #c9c5d4;border-radius:16px}
+#spark{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;font-weight:900;font-size:clamp(16px,1.2vw,28px);background:linear-gradient(#ffd35a,#f39a1e);border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 4px 0 var(--ink);cursor:pointer;transition:transform .1s}
+#spark:active:not(:disabled){transform:translateY(3px);box-shadow:1px 1px 0 var(--ink)}
+#spark:disabled{filter:grayscale(1);opacity:.5;cursor:default}
+#spark.ready{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:3px 4px 0 var(--ink),0 0 18px #ffb000}}
+.howto{font-size:clamp(13px,.95vw,22px);line-height:1.6;margin:0}
+.howto b{color:#e8247a}
+.stage{position:relative;border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);background:#fffefb;overflow:hidden;min-height:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.recipes h2{margin:0 0 6px;font-size:clamp(15px,1.1vw,26px);font-weight:900}
+.recipes ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;overflow:auto}
+.recipes li{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;background:#f4f2ee;font:600 clamp(13px,.95vw,22px) Outfit,"Zen Maru Gothic",sans-serif}
+.recipes li.done{background:#e3f4d4}
+.recipes li.done:after{content:'✓';margin-left:auto;color:#3c8a2a;font-weight:900}
+.recipes li em{font-style:normal;font-size:.75em;font-weight:900;color:#d9730f;background:#fff1d6;border-radius:999px;padding:0 6px}
+.recipes li i{font-style:normal;font-size:.75em;font-weight:900;color:#fff;background:#e8247a;border-radius:999px;padding:0 6px}
+.recipes{display:flex;flex-direction:column;min-height:0;flex:1}
+.over{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:#fffefbcc;backdrop-filter:blur(2px)}
+.over.on{display:grid}
+.over .card{max-width:min(520px,90%)}
+.over small{display:block;font-weight:900;color:#e8247a;letter-spacing:.15em}
+.over b{display:block;font-size:clamp(24px,2.2vw,48px);font-weight:900}
+.over p{margin:6px 0 12px;font-weight:700}
+.primary{width:100%;min-height:52px;border:2.5px solid var(--ink);border-radius:14px;background:#e8247a;color:#fff;font-weight:900;font-size:18px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-10px);opacity:0;padding:8px 18px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-weight:900;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(orientation:portrait),(max-width:800px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}.recipes,.howto{display:none}.side{flex-direction:row;align-items:center;flex-wrap:wrap}.side .card{padding:8px 12px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="card"><h1><small>黒渦ラボのパズル</small>黒渦フラスコ</h1></div>
+  <div class="card"><div class="score"><span>スコア</span><b id="score">0</b></div><div class="best">さいこう <span id="best">0</span></div></div>
+  <div class="card next"><canvas id="nextcv" width="160" height="160"></canvas><div>つぎ<br><span id="nextname"></span></div></div>
+  <button id="spark" disabled>⚡ ねっする <span id="sparkn">0</span></button>
+  <div class="card"><p class="howto">口から 原子を 落として 反応させよう。<br><b>完成した物質</b>は はじけて 消える。<br>フラスコの<b>線より上</b>に たまったら おしまい！</p></div>
+ </aside>
+ <main class="stage" id="stage"><canvas id="cv" tabindex="0" aria-label="フラスコ。左右に動かして、はなすと原子が落ちる"></canvas>
+  <div class="toast" id="toast"></div>
+  <div class="over" id="over"><div class="card"><small>フラスコから あふれた！</small><b id="overscore">0</b><p id="overmsg"></p><button class="primary" id="again">もう一度</button></div></div>
+ </main>
+ <aside class="side"><div class="card recipes"><h2>反応の早見表</h2><ol id="recipes"></ol></div></aside>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cache=new Map();
+const SP={
+ H:{sym:'H',name:'水素',z:1,c:'#7d93ff',st:'gas',r:12,d:.4,bu:-.5,sh:'atom',kind:'気体・いちばん軽い元素'},
+ C:{sym:'C',name:'炭素',z:6,c:'#3a3b4c',st:'solid',r:15,d:1.5,sh:'atom',kind:'固体・炭やえんぴつのしんのもと'},
+ O:{sym:'O',name:'酸素',z:8,c:'#ff5b6e',st:'gas',r:14,d:.5,bu:0,sh:'atom',kind:'気体・ものが燃えるのを助ける'},
+ Na:{sym:'Na',name:'ナトリウム',z:11,c:'#a07cf7',st:'solid',r:16,d:1.1,sh:'atom',kind:'固体・ナイフで切れるやわらかい金属'},
+ Mg:{sym:'Mg',name:'マグネシウム',z:12,c:'#aab3c2',ink:'#3a4252',st:'solid',r:16,d:1.3,sh:'metal',grad:['#ffffff','#e2e6ed','#bcc4d0','#f0f3f7','#a3acba'],kind:'固体・まぶしく燃える軽い金属'},
+ S:{sym:'S',name:'硫黄',z:16,c:'#f2bd1d',ink:'#4a3600',st:'solid',r:15,d:1.4,sh:'atom',kind:'固体・黄色い。火山の近くでとれる'},
+ Cl:{sym:'Cl',name:'塩素',z:17,c:'#5fb83a',st:'gas',r:15,d:.6,bu:.5,sh:'atom',kind:'気体・黄緑色で毒がある'},
+ Fe:{sym:'Fe',name:'鉄',z:26,c:'#7f8b9d',ink:'#2a3140',st:'solid',r:17,d:3.2,sh:'metal',grad:['#f4f6f9','#bcc4cf','#8e98a7','#d3d9e1','#6c7686'],kind:'固体・かたくて重い金属'},
+ Cu:{sym:'Cu',name:'銅',z:29,c:'#d47a44',ink:'#4d2208',st:'solid',r:17,d:3,sh:'metal',grad:['#ffe3d0','#eaa274','#c2703f','#f3bb96','#96502a'],kind:'固体・10円玉の色の金属'},
+ H2:{sym:'H₂',name:'水素',c:'#7d93ff',st:'gas',r:18,d:.4,bu:-.6,sh:'gas',m:[['H',-.25,-.12,.27],['H',.25,-.12,.27]],need:['H'],how:'H と H をぶつける',info:'水素原子が2つ結びついた分子。いちばん軽い気体で、よく燃える。'},
+ O2:{sym:'O₂',name:'酸素',c:'#ff5b6e',st:'gas',r:19,d:.5,bu:.05,sh:'gas',m:[['O',-.26,-.12,.3],['O',.26,-.12,.3]],need:['O'],how:'O と O をぶつける',info:'酸素原子が2つ結びついた分子。空気の約5分の1は酸素。'},
+ Cl2:{sym:'Cl₂',name:'塩素',c:'#5fb83a',st:'gas',r:20,d:.6,bu:.7,sh:'gas',m:[['Cl',-.27,-.12,.31],['Cl',.27,-.12,.31]],need:['Cl'],how:'Cl と Cl をぶつける',info:'強いにおいのある黄緑色の気体。空気より重く、毒がある。'},
+ H2O:{sym:'H₂O',name:'水',c:'#2fa8f5',st:'liquid',r:14,d:1,sh:'blob',need:['H','O'],how:'H₂ と O を集めて点火',info:'水素が燃えると水ができる。水素原子2つと酸素原子1つ。'},
+ HCl:{sym:'HCl',name:'塩化水素',c:'#3fae9a',st:'gas',r:19,d:.5,bu:.2,sh:'gas',m:[['H',-.36,-.12,.21],['Cl',.12,-.12,.34]],need:['H','Cl'],how:'H と Cl をぶつける',info:'鼻をつくにおいの気体。水にとけると塩酸になる。'},
+ CO:{sym:'CO',name:'一酸化炭素',c:'#7c8398',st:'gas',r:19,d:.5,bu:0,sh:'gas',m:[['C',-.24,-.12,.3],['O',.27,-.12,.28]],need:['C','O'],how:'C と O（原子1つ）に点火',info:'酸素が足りないまま炭素が燃えるとできる、毒のある気体。'},
+ CO2:{sym:'CO₂',name:'二酸化炭素',c:'#56607a',st:'gas',r:22,d:.6,bu:.6,sh:'gas',m:[['O',-.5,-.12,.25],['O',.5,-.12,.25],['C',0,-.12,.27]],need:['C','O'],how:'C と O₂ に点火',info:'炭素がよく燃えるとできる気体。空気より重い。はく息にもふくまれる。'},
+ SO2:{sym:'SO₂',name:'二酸化硫黄',c:'#c99a12',st:'gas',r:22,d:.6,bu:.8,sh:'gas',m:[['O',-.44,.02,.24],['O',.44,.02,.24],['S',0,-.22,.28]],need:['S','O'],how:'S と O₂ に点火',info:'硫黄が燃えるとできる、鼻をつくにおいの気体。火山ガスにもふくまれる。'},
+ NaCl:{sym:'NaCl',name:'食塩',c:'#b9c2e6',faces:['#ffffff','#eef0fa','#d6dbf0'],tx:'#5b6390',st:'solid',r:15,d:1.4,sh:'cube',need:['Na','Cl'],how:'Na と Cl をぶつける',info:'ナトリウムと塩素が結びつくと、食塩（塩化ナトリウム）になる。'},
+ NaOH:{sym:'NaOH',name:'水酸化ナトリウム',c:'#8f6cf5',st:'liquid',r:15,d:1,sh:'blob',need:['Na','H','O'],how:'水に Na を入れる',info:'ナトリウムは水とはげしく反応して水素を出す。できた液は強いアルカリ性。'},
+ MgO:{sym:'MgO',name:'酸化マグネシウム',c:'#c9cfdc',faces:['#ffffff','#f3f1ea','#dedbd0'],tx:'#6a6658',st:'solid',r:15,d:1.3,sh:'cube',need:['Mg','O'],how:'Mg と O に点火',info:'マグネシウムが白くまぶしい光を出して燃えるとできる、白い粉。'},
+ MgCl2:{sym:'MgCl₂',name:'塩化マグネシウム',c:'#8fd3b4',faces:['#f4fffa','#d9f3e7','#b9e2cf'],tx:'#3d7560',st:'solid',r:16,d:1.3,sh:'cube',need:['Mg','Cl'],how:'Mg と Cl₂ に点火',info:'とうふを固める「にがり」の主な成分。'},
+ FeO:{sym:'FeO',name:'酸化鉄',c:'#c0562c',faces:['#e9946a','#c0562c','#8f3a1a'],tx:'#fff',st:'solid',r:16,d:2.6,sh:'cube',need:['Fe','O'],how:'Fe と O に点火',info:'鉄が酸素と結びついたもの。スチールウールを燃やすとできる。酸化鉄には何種類かある。'},
+ FeS:{sym:'FeS',name:'硫化鉄',c:'#4a4640',faces:['#7d766a','#4a4640','#2c2a26'],tx:'#fff',st:'solid',r:16,d:2.6,sh:'cube',need:['Fe','S'],how:'Fe と S をくっつけて点火',info:'鉄と硫黄を熱するとできる黒い物質。鉄とちがって磁石につかない。'},
+ CuO:{sym:'CuO',name:'酸化銅',c:'#2e2b33',faces:['#5a5560','#2e2b33','#17151b'],tx:'#fff',st:'solid',r:16,d:2.8,sh:'cube',need:['Cu','O'],how:'Cu と O に点火',info:'銅を熱すると、酸素と結びついて黒い酸化銅になる。'}
+};
+const ELEMS=['H','C','O','Na','Mg','S','Cl','Fe','Cu'];
+const COMP=['H2','O2','Cl2','H2O','HCl','CO','CO2','SO2','NaCl','NaOH','MgO','MgCl2','FeO','FeS','CuO'];
+const R={},rule=(a,b,out,o={})=>{R[[a,b].sort().join('|')]=Object.assign({out},o)};
+rule('H','H',['H2']);rule('O','O',['O2']);rule('Cl','Cl',['Cl2']);rule('H','Cl',['HCl']);
+rule('H2','O',['H2O'],{heat:1,exo:1});rule('H2','O2',['H2O','O'],{heat:1,exo:1});
+rule('H2','Cl2',['HCl','HCl'],{heat:1,exo:1});
+rule('C','O',['CO'],{heat:1,exo:1});rule('C','O2',['CO2'],{heat:1,exo:1});
+rule('CO','O',['CO2'],{heat:1,exo:1});rule('CO','O2',['CO2','O'],{heat:1,exo:1});
+rule('Na','Cl',['NaCl'],{exo:1});rule('Na','Cl2',['NaCl','Cl'],{exo:1});rule('Na','H2O',['NaOH','H'],{exo:1});
+rule('Mg','O',['MgO'],{heat:1,exo:1,big:1});rule('Mg','O2',['MgO','O'],{heat:1,exo:1,big:1});rule('Mg','Cl2',['MgCl2'],{heat:1,exo:1});
+rule('S','O2',['SO2'],{heat:1,exo:1});rule('Fe','S',['FeS'],{heat:1,exo:1});
+rule('Fe','O',['FeO'],{heat:1,exo:1});rule('Fe','O2',['FeO','O'],{heat:1,exo:1});
+rule('Cu','O',['CuO'],{heat:1});rule('Cu','O2',['CuO','O'],{heat:1});
+const KANA={H:'すいそ',C:'たんそ',O:'さんそ',Na:'ナトリウム',Mg:'マグネシウム',S:'いおう',Cl:'えんそ',Fe:'てつ',Cu:'どう'};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const rgba=(a,al)=>'rgba('+hex(a).join(',')+','+al+')';
+const lum=c=>{const[r,g,b]=hex(c);return(.299*r+.587*g+.114*b)/255};
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function txt(g,t,size,col,y=0){g.fillStyle=col;g.font=`600 ${size}px Outfit,"Zen Maru Gothic",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,y+size*.04)}
+function sh(g,r,al,fill,on){if(!on)return fill();g.save();g.shadowColor=`rgba(40,36,110,${al})`;g.shadowBlur=r*.9;g.shadowOffsetY=r*.5;fill();g.restore()}
+function ball(g,x,y,r,c){const gr=g.createRadialGradient(x-r*.38,y-r*.42,r*.05,x,y,r*1.05);gr.addColorStop(0,mix(c,'#ffffff',.62));gr.addColorStop(.45,c);gr.addColorStop(1,mix(c,'#14123a',.36));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(x-r*.34,y-r*.45,r*.26,r*.13,-.6,0,7);g.fill()}
+function paint(g,s,r,shd=true){const d=SP[s];
+ if(d.sh==='atom'){g.beginPath();g.arc(0,0,r,0,7);sh(g,r,.26,()=>{g.fillStyle=d.c;g.fill()},shd);ball(g,0,0,r,d.c);
+  g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=r*.09;g.beginPath();g.arc(0,0,r*.8,.35,2.8);g.stroke();
+  txt(g,d.sym,r*(d.sym.length>1?.78:.98),d.ink||'#fff')}
+ else if(d.sh==='metal'){const a=r*1.8,rr=a*.2,G=d.grad;rrect(g,-a/2,-a/2,a,a,rr);sh(g,r,.3,()=>{g.fillStyle=G[2];g.fill()},shd);
+  const gr=g.createLinearGradient(-a/2,-a/2,a/2,a/2);[0,.3,.5,.68,1].forEach((o,i)=>gr.addColorStop(o,G[i]));g.fillStyle=gr;g.fill();
+  g.save();g.clip();g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=.7;for(let y=-a/2;y<a/2;y+=2.4){g.beginPath();g.moveTo(-a/2,y);g.lineTo(a/2,y+1);g.stroke()}g.restore();
+  rrect(g,-a/2+1,-a/2+1,a-2,a-2,rr-1);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1;g.stroke();rrect(g,-a/2,-a/2,a,a,rr);g.strokeStyle=rgba(G[4],.6);g.stroke();
+  txt(g,d.sym,r*.8,d.ink)}
+ else if(d.sh==='cube'){const k=.866*r,P={t:[0,-r],ur:[k,-r/2],lr:[k,r/2],b:[0,r],ll:[-k,r/2],ul:[-k,-r/2],c:[0,0]};
+  const poly=ps=>{g.beginPath();ps.forEach((p,i)=>i?g.lineTo(...P[p]):g.moveTo(...P[p]));g.closePath()};
+  poly(['t','ur','lr','b','ll','ul']);sh(g,r,.26,()=>{g.fillStyle=d.faces[1];g.fill()},shd);
+  [['t','ur','c','ul'],['ul','c','b','ll'],['c','ur','lr','b']].forEach((f,i)=>{poly(f);g.fillStyle=d.faces[i];g.fill();g.strokeStyle=rgba(d.c,.5);g.lineWidth=.8;g.stroke()});
+  g.strokeStyle=lum(d.faces[0])>.6?'rgba(255,255,255,.9)':'rgba(255,255,255,.3)';g.lineWidth=1;g.beginPath();g.moveTo(...P.ul);g.lineTo(...P.t);g.lineTo(...P.ur);g.stroke();
+  txt(g,d.sym,r*(d.sym.length>4?.4:d.sym.length>3?.44:.52),d.tx,r*.32)}
+ else if(d.sh==='gas'){g.beginPath();g.arc(0,0,r,0,7);sh(g,r,.09,()=>{g.fillStyle='rgba(255,255,255,.7)';g.fill()},shd);
+  const gr=g.createRadialGradient(-r*.2,-r*.25,r*.1,0,0,r);gr.addColorStop(0,'rgba(255,255,255,.5)');gr.addColorStop(.7,rgba(d.c,.06));gr.addColorStop(1,rgba(d.c,.26));g.fillStyle=gr;g.fill();
+  let st=d.c;if(g.createConicGradient){st=g.createConicGradient(0,0,0);st.addColorStop(0,d.c);st.addColorStop(.33,mix(d.c,'#5fd0ff',.55));st.addColorStop(.66,mix(d.c,'#ff8fd0',.5));st.addColorStop(1,d.c)}
+  g.strokeStyle=st;g.lineWidth=Math.max(1.3,r*.08);g.stroke();
+  for(const[e,x,y,q]of d.m)ball(g,x*r,y*r,q*r,SP[e].c);
+  g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=r*.11;g.lineCap='round';g.beginPath();g.arc(0,0,r*.8,3.6,4.25);g.stroke();
+  txt(g,d.sym,r*.36,mix(d.c,'#14123a',.3),r*.5)}
+ else{g.beginPath();g.arc(0,0,r,0,7);const gr=g.createRadialGradient(-r*.32,-r*.38,r*.05,0,0,r*1.08);gr.addColorStop(0,'rgba(240,252,255,.97)');gr.addColorStop(.38,rgba(d.c,.8));gr.addColorStop(1,mix(d.c,'#0b2a6b',.45));g.fillStyle=gr;g.fill();
+  g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.ellipse(-r*.36,-r*.44,r*.24,r*.12,-.65,0,7);g.fill()}}
+const PAINT=['#4fb8e3','#f0731c','#f2e42a','#a5cc3f','#e8247a','#c49ad6'];
+let seedN=1,wash=null,washKey='';const rnd=()=>(seedN=(seedN*16807)%2147483647)/2147483647;
+function splatDraw(g,x,y,r,c,sd){seedN=Math.floor(sd*7919)%2147483646+1;g.fillStyle=c;
+ g.beginPath();for(let k=0;k<=64;k++){const th=k/64*6.283,w=1+.12*Math.sin(th*5+sd)+.08*Math.sin(th*11+sd*2)+.05*Math.sin(th*23+sd*3),px=x+Math.cos(th)*r*w,py=y+Math.sin(th)*r*w;k?g.lineTo(px,py):g.moveTo(px,py)}g.closePath();g.fill();
+ for(let i=0;i<6;i++){const a=rnd()*6.283,d=r*(.55+rnd()*.35);g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,r*(.28+rnd()*.3),0,7);g.fill()}
+ const ns=8+(rnd()*9|0);for(let i=0;i<ns;i++){const a=rnd()*6.283,len=r*(1.25+rnd()*.9),w=r*(.05+rnd()*.1),ca=Math.cos(a),sa=Math.sin(a),bx=x+ca*r*.8,by=y+sa*r*.8,tx=x+ca*len,ty=y+sa*len;g.beginPath();g.moveTo(bx-sa*w,by+ca*w);g.lineTo(tx,ty);g.lineTo(bx+sa*w,by-ca*w);g.closePath();g.fill();g.beginPath();g.arc(tx-ca*w*.5,ty-sa*w*.5,w*.75,0,7);g.fill()}
+ for(let i=0;i<36;i++){const a=rnd()*6.283,q=rnd(),d=r*(1.15+q*q*1.5),sz=r*(.015+.13*(1-q)*rnd());g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,Math.max(.6,sz),0,7);g.fill()}
+ for(let i=0;i<7;i++){const a=rnd()*6.283,d=r*(1.3+rnd()*.9),l=r*(.1+rnd()*.25);g.save();g.translate(x+Math.cos(a)*d,y+Math.sin(a)*d);g.rotate(a);g.beginPath();g.ellipse(0,0,l,l*.22,0,0,7);g.fill();g.restore()}}
+function splatSprite(c,v){const k='spl'+c+v;if(cache.has(k))return cache.get(k);const t=document.createElement('canvas');t.width=t.height=336;splatDraw(t.getContext('2d'),168,168,60,c,v*3.7+1.3);cache.set(k,t);return t}
+const splatURLs={};function splatURL(c){if(splatURLs[c]!==undefined)return splatURLs[c];const t=document.createElement('canvas');t.width=t.height=168;splatDraw(t.getContext('2d'),84,84,30,c,c.length+parseInt(c.slice(1,3),16)/40);return splatURLs[c]=t.toDataURL()}
+function buildPageSplat(){const c=document.createElement('canvas');c.width=1600;c.height=1000;const g=c.getContext('2d');seedN=5;
+ for(let i=0;i<14;i++)splatDraw(g,rnd()*1600,rnd()*1000,30+rnd()*70,'#e3ecea',rnd()*9);
+ [[0,0],[1600,0],[0,1000],[1600,1000],[800,-40],[800,1040],[-40,500],[1640,500]].forEach(([x,y],i)=>{for(let k=0;k<3;k++)splatDraw(g,x+(rnd()-.5)*320,y+(rnd()-.5)*240,40+rnd()*70,PAINT[(i*2+k)%6],i*3+k+.5)});
+ if(document.body.style)document.body.style.setProperty('--page-splat',`url(${c.toDataURL()})`)}
+// ───────── 黒渦フラスコ ─────────
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 大きさ（原子の半径の何倍か）：反応して できた物質ほど大きい
+const PZ={H:1,O:1.1,C:1.15,Na:1.2,Cl:1.15,H2:1.45,O2:1.5,Cl2:1.55,HCl:1.5,CO:1.5,CO2:1.75,H2O:1.35,NaCl:1.45,NaOH:1.55};
+const DROP=[['H',30],['O',26],['Cl',14],['Na',12],['C',12]];
+const FINAL=new Set(['CO2','HCl','NaCl','NaOH']);
+const RECIPES=[['H','H','H2'],['O','O','O2'],['Cl','Cl','Cl2'],['H','Cl','HCl'],['Na','Cl','NaCl'],['H2','O','H2O',1],['H2','O2','H2O',1],['C','O','CO',1],['C','O2','CO2',1],['CO','O','CO2',1],['Na','H2O','NaOH'],['H2O','H2O','big']];
+const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
+let W=300,H=300,DPR=1,U=10,F=null,bodies=[],parts=[],pops=[],T=0,score=0,best=0,chain=0,lastExo=-9,sparks=0,reacts=0,aimX=0,cur='H',nxt='O',cool=0,overT=0,over=false,shake=0,PLc=null,made=new Set();
+try{best=+localStorage.getItem('kuro-flask-best')||0}catch(e){}
+const pick=()=>{let t=DROP.reduce((n,d)=>n+d[1],0),r=Math.random()*t;for(const[s,w]of DROP){if((r-=w)<0)return s}return 'H'};
+// フラスコの形：下が広く、上の口がせまい
+function flask(){const fh=H-24,bw=Math.min(W*.86,fh*.95),cx=W/2,by=H-14,sy=by-fh*.6,ty=by-fh*.9,nw=bw*.5,c=bw*.06;
+ const L=cx-bw/2,R=cx+bw/2,nl=cx-nw/2,nr=cx+nw/2;
+ const pts=[[nl,ty-40],[nl,sy],[L,by-c*2.2],[L+c,by],[R-c,by],[R,by-c*2.2],[nr,sy],[nr,ty-40]];
+ const segs=[];for(let i=0;i<pts.length-1;i++)segs.push([pts[i],pts[i+1]]);return{cx,by,sy,ty,bw,nw,nl,nr,pts,segs,line:sy-U*.6}}
+function resize(){const r=stage.getBoundingClientRect();if(r.width<1)return;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+ const old=F,oldPL=PLc;F=flask();const nu=F.bw*.065;let k=1;if(old&&U){k=nu/U;for(const b of bodies){b.x=F.cx+(b.x-old.cx)*k;b.y=F.by+(b.y-old.by)*k;b.r*=k}}U=nu;cache.clear();aimX=Math.max(F.nl,Math.min(F.nr,aimX||F.cx));buildPL();
+ if(old&&oldPL){const g=PLc.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.translate(F.cx,F.by);g.scale(k,k);g.translate(-old.cx,-old.by);g.drawImage(oldPL,0,0,oldPL.width/(oldPL.dpr||DPR),oldPL.height/(oldPL.dpr||DPR))}}
+new ResizeObserver(resize).observe(stage);
+function radius(s,n){return U*(PZ[s]||1.3)*(n?Math.sqrt(n):1)}
+function make(s,x,y,n){const b={s,x,y,vx:(Math.random()-.5)*20,vy:0,r:radius(s,n),n:n||1,hot:0,age:0,fin:0,seed:Math.random()*10};b.m=b.r*b.r*((SP[s]||{}).d||1);return b}
+function sprite(s,r){const k=s+'|'+Math.round(r*4)+'|'+DPR;if(cache.has(k))return cache.get(k);const h=r*2.3,c=document.createElement('canvas');c.width=c.height=Math.ceil(h*2*DPR);const g=c.getContext('2d');g.scale(DPR,DPR);g.translate(h,h);paint(g,s,r);const o={c,h};cache.set(k,o);return o}
+// ペンキの層（フラスコの中に残る絵）
+function buildPL(){PLc=document.createElement('canvas');PLc.width=cv.width;PLc.height=cv.height;PLc.dpr=DPR}
+function splat(x,y,c,core){if(!PLc)return;const g=PLc.getContext('2d'),rr=core*2.8;g.save();g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=.85;g.drawImage(splatSprite(c,Math.random()*6|0),x-rr,y-rr,rr*2,rr*2);g.restore()}
+// 音
+let ac=null,mg=null;function audio(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.3;mg.connect(ac.destination)}catch(e){ac=null}}
+function tone(f,d,type='sine',v=.2,w=0){if(!ac)return;try{const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function noise(d,v,f0=2400,f1=300){if(!ac)return;try{const n=Math.floor(ac.sampleRate*d),bf=ac.createBuffer(1,n,ac.sampleRate),a=bf.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**1.5;const s=ac.createBufferSource(),g=ac.createGain(),fl=ac.createBiquadFilter(),t=ac.currentTime;fl.type='lowpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);s.buffer=bf;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(mg);s.start()}catch(e){}}
+const NOTE=[0,2,4,7,9,12,14,16,19,21,24].map(s=>392*2**(s/12));
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.tm);toast.tm=setTimeout(()=>el.classList.remove('on'),1600)}
+// ───────── 物理 ─────────
+function step(dt){const g=1900*U/20;
+ for(const b of bodies){const gas=(SP[b.s]||{}).st==='gas',spk=b.s==='spark';b.vy+=g*(gas?.55:1)*dt;const vm=60*U,sp=Math.hypot(b.vx,b.vy);if(sp>vm){b.vx*=vm/sp;b.vy*=vm/sp}b.vx*=.995;b.vy*=.998;b.x+=b.vx*dt;b.y+=b.vy*dt;b.age+=dt;b.hot=Math.max(0,b.hot-dt*.8);
+  for(const[p,q]of F.segs){const ex=q[0]-p[0],ey=q[1]-p[1],l2=ex*ex+ey*ey,t=Math.max(0,Math.min(1,((b.x-p[0])*ex+(b.y-p[1])*ey)/l2)),cx=p[0]+ex*t,cy=p[1]+ey*t,dx=b.x-cx,dy=b.y-cy,d=Math.hypot(dx,dy);
+   if(d<b.r&&d>0){if(spk){b.boom=1;continue}const nx=dx/d,ny=dy/d;b.x+=nx*(b.r-d);b.y+=ny*(b.r-d);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=nx*vn*(1+(gas?.35:.15));b.vy-=ny*vn*(1+(gas?.35:.15));const tx=-ny,ty=nx,vt=b.vx*tx+b.vy*ty;b.vx-=tx*vt*.04;b.vy-=ty*vt*.04}}}}
+ const add=[];
+ for(let i=0;i<bodies.length;i++){const a=bodies[i];if(a.dead)continue;for(let j=i+1;j<bodies.length;j++){const b=bodies[j];if(b.dead||a.dead)continue;
+  const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=rr*rr){if((a.hot>0||b.hot>0)&&d2<(rr+U*.5)**2&&a.s!=='spark'&&b.s!=='spark'){const ru=R[[a.s,b.s].sort().join('|')];if(ru&&ru.heat)react(a,b,add)}continue}
+  if(a.s==='spark'||b.s==='spark'){(a.s==='spark'?a:b).boom=1;continue}
+  if(react(a,b,add))continue;
+  const d=Math.sqrt(d2)||.01,nx=dx/d,ny=dy/d,ov=rr-d,mt=a.m+b.m;a.x-=nx*ov*b.m/mt;a.y-=ny*ov*b.m/mt;b.x+=nx*ov*a.m/mt;b.y+=ny*ov*a.m/mt;
+  const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn<0){const J=-(1.15)*vn/(1/a.m+1/b.m);a.vx-=J*nx/a.m;a.vy-=J*ny/a.m;b.vx+=J*nx/b.m;b.vy+=J*ny/b.m}}}
+ for(const b of bodies)if(b.boom&&!b.dead)sparkBoom(b);
+ bodies=bodies.filter(b=>!b.dead).concat(add)}
+function react(a,b,add){
+ if(a.s==='H2O'&&b.s==='H2O'){if(a.n+b.n>4)return false;const n=a.n+b.n;a.x=(a.x*a.n+b.x*b.n)/n;a.y=(a.y*a.n+b.y*b.n)/n;a.n=n;a.r=radius('H2O',n);a.m=a.r*a.r;b.dead=true;made.add('H2O|H2O');renderRecipes();gain(5,a.x,a.y,'#2fa8f5','水があつまった');if(n>=3)a.fin=.01;tone(520,.1);return true}
+ const ru=R[[a.s,b.s].sort().join('|')];if(!ru)return false;
+ if(ru.heat&&!(a.hot>0||b.hot>0))return false;
+ a.dead=b.dead=true;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,main=ru.out[0],col=SP[main].c;made.add([a.s,b.s].sort().join('|'));renderRecipes();
+ ru.out.forEach((s,k)=>{if(!PZ[s])return;const o=make(s,mx+(k?(Math.random()-.5)*U:0),my-(k?U:0));o.vx=(a.vx+b.vx)/2;o.vy=(a.vy+b.vy)/2-60;if(ru.exo)o.hot=.6;if(FINAL.has(s))o.fin=.01;add.push(o)});
+ reacts++;if(reacts%4===0&&sparks<3){sparks++;renderSpark();toast('⚡ ねっする が たまった！')}
+ if(ru.exo){chain=T-lastExo<1.2?chain+1:1;lastExo=T;for(const c of bodies)if(!c.dead&&(c.x-mx)**2+(c.y-my)**2<(U*4.2)**2)c.hot=1;burst(mx,my,'#ffb000',16);if(!RM)shake=Math.min(10,shake+2+chain*.5);noise(.25,.4);tone(NOTE[Math.min(chain,10)],.25,'triangle',.22)}
+ else{chain=0;tone(660,.1);tone(990,.12,'sine',.12,.05)}
+ splat(mx,my,col,U*(ru.exo?1.6:1.1));burst(mx,my,col,12);
+ gain(10*Math.max(1,chain),mx,my,col,SP[main].sym+(chain>1?`  ${chain}れんさ！`:''));buzz(ru.exo?[15,20,25]:10);return true}
+function sparkBoom(b){b.dead=true;for(const c of bodies)if(!c.dead&&(c.x-b.x)**2+(c.y-b.y)**2<(U*5.5)**2)c.hot=1.2;burst(b.x,b.y,'#ffd35a',30);noise(.35,.5,3000,400);tone(880,.1,'square',.12);if(!RM)shake=Math.min(10,shake+4);buzz([20,30])}
+function burst(x,y,c,n){for(let i=0;i<n&&parts.length<500;i++){const a=Math.random()*6.283,v=(80+Math.random()*320)*U/20;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.5+Math.random()*.5,c,r:(1.5+Math.random()*3)*U/20})}}
+function gain(p,x,y,c,label){score+=p;$('score').textContent=score.toLocaleString('ja-JP');pops.push({x,y,t:0,c,txt:label+'  +'+p})}
+function finish(b){b.dead=true;const c=SP[b.s].c;splat(b.x,b.y,c,b.r*1.5);burst(b.x,b.y,c,34);burst(b.x,b.y,'#ffffff',10);const p=b.s==='H2O'?40:50;gain(p,b.x,b.y,c,`${SP[b.s].name} かんせい！`);noise(.3,.45,3500,500);[0,4,7].forEach((n,i)=>tone(NOTE[n+2],.2,'triangle',.2,i*.06));buzz([20,40,30]);if(!RM)shake=Math.min(10,shake+3)}
+// ───────── 落とす ─────────
+function drop(){if(over||cool>0)return;audio();const r=radius(cur),x=Math.max(F.nl+r+2,Math.min(F.nr-r-2,aimX));const b=make(cur,x,F.ty-30-r);b.vy=80;bodies.push(b);cur=nxt;nxt=pick();cool=.45;renderNext();tone(300+Math.random()*60,.08,'triangle',.15);buzz(8)}
+function useSpark(){if(over||sparks<1)return;audio();sparks--;renderSpark();const b={s:'spark',x:Math.max(F.nl+U,Math.min(F.nr-U,aimX)),y:F.ty-30,vx:0,vy:200,r:U*.6,m:1,hot:0,age:0};bodies.push(b);tone(1200,.12,'square',.1)}
+function renderSpark(){$('sparkn').textContent=sparks;$('spark').disabled=sparks<1||over;$('spark').classList.toggle('ready',sparks>0&&!over)}
+function renderNext(){const c=$('nextcv'),g=c.getContext('2d');g.clearRect(0,0,160,160);g.save();g.translate(80,80);paint(g,nxt,30*(PZ[nxt]||1),false);g.restore();$('nextname').textContent=KANA[nxt]||SP[nxt].name}
+function renderRecipes(){$('recipes').innerHTML=RECIPES.map(([a,b,o,h])=>{const done=made.has(a===b&&o==='big'?'H2O|H2O':[a,b].sort().join('|')),out=o==='big'?'大きな水':SP[o].sym;return`<li class="${done?'done':''}">${SP[a].sym}＋${SP[b].sym} → ${out}${h?'<em>熱</em>':''}${FINAL.has(o)||o==='big'?'<i>はじける</i>':''}</li>`}).join('')}
+// ───────── 描く ─────────
+function flaskPath(g){g.beginPath();F.pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()}
+function draw(){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);if(shake>.3){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86}
+ // ガラスの中
+ g.save();flaskPath(g);g.fillStyle='#f3f8fc';g.fill();g.clip();if(PLc)g.drawImage(PLc,0,0,W,H);
+ const danger=bodies.some(b=>b.s!=='spark'&&b.age>.8&&b.y-b.r<F.line);
+ g.setLineDash([10,8]);g.lineWidth=3;g.strokeStyle=danger?(Math.sin(T*12)>0?'#e8247a':'#ffb3cf'):'#e8247a88';g.beginPath();g.moveTo(F.nl-F.bw,F.line);g.lineTo(F.nr+F.bw,F.line);g.stroke();g.setLineDash([]);
+ g.fillStyle='#24222e30';for(let i=1;i<5;i++){const y=F.by-(F.by-F.sy)*i/5;g.fillRect(F.cx-F.bw*.42,y,F.bw*.06,2)}
+ g.restore();
+ // ねらい：落ちる線と、反応できる相手
+ if(!over){const r=radius(cur),x=Math.max(F.nl+r+2,Math.min(F.nr-r-2,aimX));g.save();g.setLineDash([4,8]);g.strokeStyle='#24222e55';g.lineWidth=2;g.beginPath();g.moveTo(x,F.ty-30);g.lineTo(x,F.by);g.stroke();g.restore();
+  for(const b of bodies){if(b.s==='spark')continue;const ru=R[[cur,b.s].sort().join('|')],water=cur==='H2O'&&b.s==='H2O';if(!ru&&!water)continue;const p=.5+.5*Math.sin(T*6);g.save();g.strokeStyle=ru&&ru.heat?'#f39a1e':'#5fb83a';g.lineWidth=3+p*2;g.globalAlpha=.55+.45*p;g.beginPath();g.arc(b.x,b.y,b.r+5+p*3,0,7);g.stroke();g.restore()}
+  const sp=sprite(cur,r);g.globalAlpha=cool>0?.4:1;g.drawImage(sp.c,x-sp.h,F.ty-30-r-sp.h,sp.h*2,sp.h*2);g.globalAlpha=1}
+ for(const b of bodies){if(b.s==='spark'){g.fillStyle='#ffd35a';g.beginPath();for(let k=0;k<10;k++){const rr=k%2?b.r*.45:b.r*1.3,a=k*Math.PI/5+T*8;g.lineTo(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr)}g.closePath();g.fill();g.strokeStyle='#24222e';g.lineWidth=2;g.stroke();continue}
+  if(b.hot>0){g.globalAlpha=Math.min(1,b.hot)*.6;const gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*2);gr.addColorStop(0,'rgba(255,170,40,.8)');gr.addColorStop(1,'rgba(255,170,40,0)');g.fillStyle=gr;g.fillRect(b.x-b.r*2,b.y-b.r*2,b.r*4,b.r*4);g.globalAlpha=1}
+  const sc=b.fin>0?1+Math.sin(b.fin*30)*.06*Math.min(1,b.fin*3):1,sp=sprite(b.s,b.r);g.save();g.translate(b.x,b.y);g.scale(sc,sc);g.drawImage(sp.c,-sp.h,-sp.h,sp.h*2,sp.h*2);g.restore();
+  if(b.fin>0){g.save();g.strokeStyle='#ffffff';g.lineWidth=3;g.globalAlpha=.4+.6*Math.min(1,b.fin*1.5);g.beginPath();g.arc(b.x,b.y,b.r+3,-Math.PI/2,-Math.PI/2+Math.min(1,b.fin/.8)*6.283);g.stroke();g.restore()}}
+ // ガラスのふち
+ flaskPath(g);g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#24222e';g.stroke();g.lineWidth=2;g.strokeStyle='#ffffffcc';g.beginPath();g.moveTo(F.pts[2][0]+8,F.pts[2][1]-10);g.lineTo(F.pts[1][0]+6,F.pts[1][1]+12);g.stroke();
+ for(const p of parts){g.globalAlpha=Math.min(1,p.life*2);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.globalAlpha=1;
+ for(const p of pops){const k=p.t/1.2;g.globalAlpha=Math.max(0,1-Math.max(0,k-.6)/.4);g.font=`900 ${Math.max(14,U*1.1)}px "Zen Maru Gothic",sans-serif`;g.textAlign='center';g.lineJoin='round';g.lineWidth=6;g.strokeStyle='#fff';const y=p.y-20-k*30;g.strokeText(p.txt,p.x,y);g.fillStyle=lum(p.c)>.7?'#24222e':p.c;g.fillText(p.txt,p.x,y)}g.globalAlpha=1}
+// ───────── ループ ─────────
+let last=performance.now();
+function loop(t){const dt=Math.min(1/30,(t-last)/1000);last=t;if(F&&!over){T+=dt;cool=Math.max(0,cool-dt);for(let i=0;i<8;i++)step(dt/8);
+  for(const b of bodies)if(b.fin>0&&!b.dead){b.fin+=dt;if(b.fin>.9)finish(b)}bodies=bodies.filter(b=>!b.dead);
+  checkOver(dt);
+  if(chain&&T-lastExo>1.3)chain=0}
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.vx*=.96;p.life-=dt}parts=parts.filter(p=>p.life>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.2);
+ if(F)draw();requestAnimationFrame(loop)}
+function checkOver(dt){const high=bodies.some(b=>b.s!=='spark'&&b.age>.8&&b.y-b.r<F.line&&Math.hypot(b.vx,b.vy)<U*4);overT=high?overT+dt:Math.max(0,overT-dt*2);if(overT>2.2&&!over)gameOver()}
+function gameOver(){over=true;if(score>best){best=score;try{localStorage.setItem('kuro-flask-best',best)}catch(e){}}$('best').textContent=best;$('overscore').textContent=score.toLocaleString('ja-JP')+' てん';
+ $('overmsg').textContent=`作った反応 ${made.size} しゅるい。フラスコに のこった絵が きょうの作品だよ。`;$('over').classList.add('on');renderSpark();tone(330,.3,'triangle',.2);tone(262,.4,'triangle',.2,.2)}
+function reset(){bodies=[];parts=[];pops=[];score=0;sparks=0;reacts=0;chain=0;overT=0;over=false;made=new Set();cur=pick();nxt=pick();$('score').textContent='0';$('over').classList.remove('on');buildPL();renderNext();renderSpark();renderRecipes()}
+// ───────── 入力 ─────────
+const pos=e=>{const r=cv.getBoundingClientRect();return e.clientX-r.left};
+cv.addEventListener('pointermove',e=>{aimX=pos(e)});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();aimX=pos(e);cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerup',e=>{aimX=pos(e);drop()});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')aimX-=U;else if(e.key==='ArrowRight')aimX+=U;else if(e.key===' '||e.key==='Enter')drop();else if(e.key==='s')useSpark();else return;e.preventDefault()});
+$('spark').onclick=useSpark;$('again').onclick=reset;
+$('best').textContent=best;buildPageSplat();reset();
+// 確認用：?selftest で反応・完成・連鎖・あふれ判定を順に確かめる
+if(/[?&]selftest/.test(location.search))setTimeout(()=>{resize();const out=[],run=n=>{for(let i=0;i<n;i++){T+=1/60;for(let k=0;k<8;k++)step(1/480);for(const b of bodies)if(b.fin>0&&!b.dead){b.fin+=1/60;if(b.fin>.9)finish(b)}bodies=bodies.filter(b=>!b.dead)}};
+ const put=(s,x,y)=>{const b=make(s,x,y);b.vx=0;bodies.push(b);return b};
+ reset();put('H',F.cx-U*.5,F.by-U*3);put('H',F.cx+U*.5,F.by-U*6);run(60);out.push('H+H:'+bodies.map(b=>b.s).join(','));
+ reset();put('Na',F.cx,F.by-U*3);put('Cl',F.cx,F.by-U*6);run(30);const nacl=bodies.map(b=>b.s).join(',');run(90);out.push('Na+Cl:'+nacl+'→'+(bodies.length?bodies.map(b=>b.s).join(','):'はじけた'));
+ reset();put('H2',F.cx-U,F.by-U*2);put('O',F.cx+U,F.by-U*2);run(60);out.push('H2+O(no heat):'+bodies.map(b=>b.s).join(','));bodies.push({s:'spark',x:F.cx,y:F.by-U*6,vx:0,vy:0,r:U*.6,m:1,hot:0,age:0});run(60);out.push('+spark:'+bodies.map(b=>b.s).join(','));
+ reset();let k=0;for(let i=0;i<3000&&!over;i++){if(i%20===0){const r=radius(['C','Na'][k%2]);put(['C','Na'][k++%2],F.nl+r+Math.random()*(F.nw-2*r),F.ty-30)}run(1);checkOver(1/60)}out.push('drops='+k);out.push('overflow:'+(over?'over':'no')+' n='+bodies.length+' top='+Math.round(Math.min(...bodies.map(b=>b.y-b.r))-F.line)+' fastest='+Math.round(Math.max(...bodies.map(b=>Math.hypot(b.vx,b.vy))))+' U='+Math.round(U));
+ const sc=score;out.push('score:'+sc);const el=document.createElement('pre');el.id='selftest';el.textContent=out.join(' | ');document.body.appendChild(el)},700);
+// 確認用：?demo で、ランダムに30こ落として 途中の画面にする（さいこう記録は保存しない）
+if(/[?&]demo/.test(location.search))setTimeout(()=>{resize();reset();for(let i=0;i<1100;i++){if(i%35===0&&i<1050){aimX=F.nl+Math.random()*F.nw;cool=0;drop()}if(i===500||i===900){sparks=1;aimX=F.cx;useSpark()}T+=1/60;for(let k=0;k<8;k++)step(1/480);for(const b of bodies)if(b.fin>0&&!b.dead){b.fin+=1/60;if(b.fin>.9)finish(b)}bodies=bodies.filter(b=>!b.dead)}parts=[];pops=[];aimX=F.cx+F.nw*.2;renderSpark()},700);
+requestAnimationFrame(t=>{last=t;requestAnimationFrame(loop)});
+}
+</script>
+</body>
+</html>

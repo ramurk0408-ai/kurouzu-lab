@@ -1,0 +1,71 @@
+/* ビジュアル改善テスト。visual-test.html だけが読み込む。
+   方向性: 白い実験室 × 墨の黒渦。色は元素が持ち、UI は「調査帳」の紙と墨で引き締める。 */
+:root{--ink:#221c3a;--sub:#6a6385;--line:#e2dcef;--paper:#fdfcff;--accent:#6b46b0;--gold:#e39b17}
+
+/* ── 背景：方眼の調査帳 ── */
+body,body[data-event=true]{
+ background:
+  radial-gradient(ellipse 70% 50% at 50% -10%,#e6dbfb 0,transparent 70%),
+  linear-gradient(#7a5cb20a 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,#7a5cb20a 1px,transparent 1px) 0 0/28px 28px,
+  #f6f3fb}
+
+/* ── ロゴ：墨の丸バッジ ── */
+.logo svg{background:radial-gradient(circle at 35% 30%,#3d3460,#16122a)!important;border-radius:50%!important;padding:6px;box-shadow:0 4px 10px #16122a40,inset 0 1px #ffffff30}
+.logo svg path{stroke:#fff}
+.logo b{background:linear-gradient(90deg,#16122a,#5b3b94);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ── 任務カード：左に色の帯、進捗リングは金 ── */
+.mis{position:relative;overflow:hidden;background:linear-gradient(100deg,#fff 60%,#faf6ff);border:1px solid #d9cdee!important;box-shadow:0 6px 0 #e6ddf3,0 14px 30px -18px #4a2f8060}
+.mis:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#f2b640,#e07b2a)}
+.ring .p{stroke:var(--gold)!important;filter:drop-shadow(0 0 3px #f0a02066)}
+.ring b{color:var(--ink)}
+.mis .no{background:#f1ebfa;color:#6b46b0;border-radius:999px;padding:4px 12px}
+
+/* ── ボタン：ぷっくり押せる感じに統一 ── */
+.ib,#eventmode,#fullscreen{background:#fff;border:1px solid #d9cdee!important;box-shadow:0 3px 0 #e2d8f0}
+.ib:hover{background:#f6f1fd}
+.navigation{border-bottom:0!important}
+.navigation button[aria-pressed=true]{background:linear-gradient(135deg,#2c2450,#16122a)}
+#eventmode[aria-pressed=true]{background:linear-gradient(135deg,#7b55bd,#583592);color:#fff;box-shadow:0 3px 0 #3e2268}
+
+/* ── 実験台：ガラスケースのような二重フチ ── */
+.stage{border:1px solid #cdbfe6!important;box-shadow:0 0 0 6px #ffffffc0,0 0 0 7px #e0d5f0,0 24px 50px -24px #4a2f8055!important;background:#fdfcff!important}
+.stage:after{border-color:#ffffff!important;box-shadow:inset 0 0 40px #7a5cb214}
+.cap{backdrop-filter:blur(6px);background:#ffffffd0!important}
+
+/* ── 元素タイル：周期表カード ── */
+.tile{background:linear-gradient(170deg,#fff 55%,color-mix(in srgb,var(--c) 9%,white))!important;border:1px solid color-mix(in srgb,var(--c) 28%,#e2dcef)!important;overflow:hidden}
+.tile:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--c);opacity:.85}
+.tile .z{display:block;top:9px;left:10px;font:600 12px Outfit,sans-serif;color:color-mix(in srgb,var(--c) 60%,#6a6385)}
+body[data-event=true] .tile .z{font-size:clamp(12px,.85vw,22px)}
+.tile b{text-shadow:0 2px 0 #fff,0 4px 10px color-mix(in srgb,var(--c) 30%,transparent)}
+.tile[aria-pressed=true]{background:linear-gradient(170deg,#fff 30%,color-mix(in srgb,var(--c) 22%,white))!important;border-color:var(--c)!important;transform:translateY(-4px)}
+.tile[aria-pressed=true]:before{height:7px;opacity:1}
+.tile[aria-pressed=true]:after{content:'✓';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff!important;font-weight:900;top:10px!important;right:8px!important;font-size:12px!important}
+.tile.tool:before{background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 12px)}
+.materials{background:linear-gradient(#fffffff0,#f7f2fd)!important;border:1px solid #d9cdee!important}
+
+/* ── 相棒：ふきだし ── */
+.buddy{background:linear-gradient(100deg,#2a2148,#3d2e66 45%,#4b3a7a)!important;border:0!important;box-shadow:0 10px 30px -14px #16122a80!important}
+.buddy>div{position:relative;background:#fff;border-radius:18px;padding:8px 18px 10px;box-shadow:0 4px 0 #00000022}
+.buddy>div:before{content:'';position:absolute;left:-10px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:12px solid #fff;border-left:0}
+.buddy-name{color:#8a67c4!important}
+.buddy p{color:var(--ink)}
+.buddy img{filter:drop-shadow(0 6px 8px #00000055)!important}
+.buddy #help{background:#f2b640!important;border-color:#f2b640!important;color:#3b2500;box-shadow:0 3px 0 #b67b13}
+.buddy #challenge{background:transparent;color:#e8defa;border-color:#ffffff40!important;box-shadow:none}
+@media(max-width:680px),(orientation:portrait){.buddy>div:before{display:none}.buddy #challenge{color:#e8defa}}
+
+/* ── 物語・結果：墨の通信カード ── */
+.sc{background:radial-gradient(ellipse at 20% 0,#43357a,transparent 60%),#1b1630!important;border:1px solid #6a55a0!important;box-shadow:0 0 0 4px #ffffff20,0 30px 70px -20px #16122acc!important}
+.sc p{color:#fff}
+.ban{border:2px solid #e8d8fb!important;box-shadow:0 0 0 6px #ffffffa0,0 30px 80px -20px #4a2f8080!important}
+.ban small{color:var(--gold)}
+
+/* ── ずかん ── */
+.dex{background:linear-gradient(#fff,#faf7fe)!important;border-color:#d9cdee!important}
+.bar{height:8px!important;background:#eee8f7!important}
+.bar i{background:linear-gradient(90deg,#f2b640,#e07b2a)!important}
+.slot{background:linear-gradient(170deg,#fff,#f8f5fd)!important}
+.slot:not(.lock){box-shadow:0 3px 0 #e5dcf2}

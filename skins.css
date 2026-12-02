@@ -1,0 +1,192 @@
+/* 見た目の切り替えテスト。body[data-skin] = note（A 調査帳）/ water（B 水彩）/ night（C 夜） */
+
+/* 切り替えボタン（テスト用） */
+.skin-pick{display:flex;align-items:center;gap:4px;margin-left:auto;padding:4px;border-radius:999px;background:#ffffffcc;border:1px solid #d9cdee}
+.skin-pick small{font-size:12px;color:var(--sub);padding:0 6px 0 8px;font-weight:700}
+.skin-pick button{min-height:36px!important;padding:4px 12px!important;font-size:13px!important;border-radius:999px!important;color:var(--sub)}
+.skin-pick button[aria-pressed=true]{background:#2c2450!important;color:#fff!important}
+.skin-pick+.lab-tag{margin-left:12px}
+
+/* ═══════════ B 水彩 ═══════════ */
+body[data-skin=water]{
+ --ink:#3b3550;--sub:#7a7083;--line:#e6dccb;--gold:#d98a2b;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse 40% 35% at 8% 10%,#bcd8f0aa,transparent 70%),
+  radial-gradient(ellipse 35% 30% at 92% 4%,#f6c5d2aa,transparent 70%),
+  radial-gradient(ellipse 45% 30% at 70% 100%,#f7e0a0aa,transparent 70%),
+  #f8f3e8!important}
+body[data-skin=water] .logo b,body[data-skin=water] .mis .tt,body[data-skin=water] .hint b,body[data-skin=water] .ban b,body[data-skin=water] .dex h2,body[data-skin=water] .buddy p,body[data-skin=water] dialog h2{font-family:'Klee One','Zen Maru Gothic',serif;font-weight:600;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+body[data-skin=water] .logo svg{background:radial-gradient(circle at 40% 35%,#6f86c4,#3a3f78 70%)!important;box-shadow:0 0 0 3px #3a3f7820,0 3px 8px #3a3f7840}
+/* 手描きっぽい、少しゆがんだ角丸 */
+body[data-skin=water] .mis,body[data-skin=water] .stage,body[data-skin=water] .materials,body[data-skin=water] .buddy,body[data-skin=water] .dex{border-radius:28px 18px 32px 16px/18px 30px 16px 28px!important}
+body[data-skin=water] .mis{background:#fffdf7!important;border:1.5px solid #cbbfa8!important;box-shadow:3px 4px 0 #e9dfcc!important}
+body[data-skin=water] .mis:before{background:linear-gradient(#f3a9bd,#f5d07a);width:8px;filter:blur(1px)}
+body[data-skin=water] .mis .no{background:#f3ead9;color:#8a6d3b}
+body[data-skin=water] .ring .p{stroke:#e88aa5!important;filter:none}
+body[data-skin=water] .ib,body[data-skin=water] #eventmode,body[data-skin=water] #fullscreen{background:#fffdf7;border:1.5px solid #cbbfa8!important;box-shadow:2px 3px 0 #e9dfcc;border-radius:18px 14px 20px 12px/14px 20px 12px 18px}
+body[data-skin=water] #eventmode[aria-pressed=true],body[data-skin=water] .navigation button[aria-pressed=true]{background:#5a6aa8!important;color:#fff;box-shadow:2px 3px 0 #3a4578}
+body[data-skin=water] .navigation button[aria-pressed=true]{border-radius:18px 14px 20px 12px/14px 20px 12px 18px}
+body[data-skin=water] .skin-pick{background:#fffdf7cc;border-color:#cbbfa8}
+body[data-skin=water] .stage{border:1.5px solid #cbbfa8!important;box-shadow:0 0 0 6px #fffdf7,0 0 0 7.5px #ddd0b8,6px 10px 0 4px #e6dac455!important;background:#fbf7ee!important}
+body[data-skin=water] .stage:after{display:none}
+body[data-skin=water] .cap{background:#fffdf7e6!important;border:1.5px solid #d6c9b0!important;border-radius:16px 12px 18px 10px/12px 18px 10px 16px!important;box-shadow:none}
+body[data-skin=water] .materials{background:#fffdf7cc!important;border:1.5px solid #cbbfa8!important}
+/* タイル：絵の具のにじみ */
+body[data-skin=water] .tile{border-radius:20px 14px 22px 12px/14px 22px 12px 20px!important;border:1.5px solid color-mix(in srgb,var(--c) 45%,#cbbfa8)!important;
+ background:radial-gradient(ellipse 80% 70% at 35% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),radial-gradient(ellipse 60% 50% at 75% 80%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),#fffdf7!important;box-shadow:2px 3px 0 #e9dfcc!important}
+body[data-skin=water] .tile:before{height:100%;background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 60%,color-mix(in srgb,var(--c) 18%,transparent) 85%,transparent);opacity:1}
+body[data-skin=water] .tile b{text-shadow:none;font-family:'Klee One',Outfit,serif}
+body[data-skin=water] .tile[aria-pressed=true]{border-width:2.5px!important;box-shadow:3px 4px 0 color-mix(in srgb,var(--c) 45%,#e9dfcc)!important}
+body[data-skin=water] .tile.tool:before{background:none}
+body[data-skin=water] .buddy{background:radial-gradient(ellipse 30% 90% at 5% 60%,#d7c6f0,transparent 70%),#fffdf7!important;border:1.5px solid #cbbfa8!important;box-shadow:3px 4px 0 #e9dfcc!important}
+body[data-skin=water] .buddy>div{background:#fff;border:1.5px solid #d6c9b0;border-radius:22px 16px 24px 14px/16px 24px 14px 22px;box-shadow:none}
+body[data-skin=water] .buddy>div:before{border-right-color:#d6c9b0}
+body[data-skin=water] .buddy-name{color:#8f7bb5!important}
+body[data-skin=water] .buddy #help{background:#f5d07a!important;border-color:#d9ad4a!important;color:#5a3d00;box-shadow:2px 3px 0 #d9ad4a}
+body[data-skin=water] .buddy #challenge{color:#5a6aa8;background:#fffdf7;border-color:#cbbfa8!important}
+body[data-skin=water] .sc{background:#fffdf7!important;color:var(--ink);border:1.5px solid #cbbfa8!important;border-radius:30px 20px 34px 18px/20px 32px 18px 30px!important;box-shadow:6px 8px 0 #e9dfcc!important}
+body[data-skin=water] .sc p{color:var(--ink);font-family:'Klee One','Zen Maru Gothic',serif}
+body[data-skin=water] .who{color:#c76a8a}body[data-skin=water] .who svg path{stroke:#c76a8a}
+body[data-skin=water] .sa button{color:var(--ink);border-color:#cbbfa8}body[data-skin=water] .sa #snext{background:#5a6aa8;color:#fff;border-color:#5a6aa8}
+body[data-skin=water] .story{background:#f8f3e8b0!important}
+body[data-skin=water] .ban{background:#fffdf7!important;border:1.5px solid #cbbfa8!important;border-radius:30px 20px 34px 18px/20px 32px 18px 30px!important}
+body[data-skin=water] .primary{background:#5a6aa8;box-shadow:2px 4px 0 #3a4578}
+body[data-skin=water] .dex{background:#fffdf7!important;border:1.5px solid #cbbfa8!important}
+body[data-skin=water] .bar i{background:linear-gradient(90deg,#8fbde6,#f3a9bd,#f5d07a)!important}
+
+/* ═══════════ C 夜のラボ ═══════════ */
+body[data-skin=night]{--ink:#ece6ff;--sub:#a49cc8;--line:#3a3366;--gold:#ffc24a;
+ background:radial-gradient(ellipse 70% 50% at 50% -10%,#3a2a78,transparent 70%),radial-gradient(ellipse 40% 40% at 100% 100%,#123a5a,transparent 70%),#100d24!important;color:var(--ink)}
+body[data-skin=night] .logo b{background:linear-gradient(90deg,#fff,#c9b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-skin=night] .logo svg{background:radial-gradient(circle,#2a2152,#120e28)!important;box-shadow:0 0 0 1px #8f7bff60,0 0 16px #8f7bff60}
+body[data-skin=night] .mis,body[data-skin=night] .ib,body[data-skin=night] #eventmode,body[data-skin=night] #fullscreen,body[data-skin=night] .materials,body[data-skin=night] .dex,body[data-skin=night] .cap,body[data-skin=night] .skin-pick{background:#1d1840d9!important;border:1px solid #4a3f8a!important;box-shadow:inset 0 1px #ffffff14,0 6px 20px #00000040!important;color:var(--ink)}
+body[data-skin=night] .mis:before{background:linear-gradient(#ffc24a,#ff7a59);box-shadow:0 0 10px #ffc24a}
+body[data-skin=night] .mis .no{background:#2d2560;color:#c9b4ff}
+body[data-skin=night] .ring circle{stroke:#3a3366}body[data-skin=night] .ring .p{stroke:#ffc24a!important;filter:drop-shadow(0 0 4px #ffc24a)}
+body[data-skin=night] .ib svg path{stroke:#ece6ff;fill:#ece6ff}
+body[data-skin=night] .navigation button{color:var(--sub)}
+body[data-skin=night] .navigation button[aria-pressed=true],body[data-skin=night] .skin-pick button[aria-pressed=true]{background:linear-gradient(135deg,#8f6bff,#5a3fd0)!important;color:#fff!important;box-shadow:0 0 18px #8f6bff70!important}
+body[data-skin=night] #eventmode[aria-pressed=true]{background:linear-gradient(135deg,#8f6bff,#5a3fd0)!important;color:#fff}
+body[data-skin=night] .stage{background:#0d0b1f!important;border:1px solid #5a4ba8!important;box-shadow:0 0 0 5px #1d1840,0 0 0 6px #4a3f8a,0 0 60px -10px #6b3fd680!important}
+body[data-skin=night] .stage:after{border-color:#ffffff14!important;box-shadow:inset 0 0 60px #6b3fd630}
+body[data-skin=night] .cap strong{color:#fff}body[data-skin=night] .cap span{color:var(--sub)}
+body[data-skin=night] .hint b{color:#fff!important;text-shadow:0 0 20px #8f6bff!important}
+body[data-skin=night] .hint p{color:#c9b4ff!important}
+body[data-skin=night] .tile{background:linear-gradient(170deg,#241e4e,#17132f)!important;border:1px solid color-mix(in srgb,var(--c) 50%,#3a3366)!important;box-shadow:0 4px 0 #0a0818!important}
+body[data-skin=night] .tile b{color:color-mix(in srgb,var(--c) 75%,white);text-shadow:0 0 14px var(--c)}
+body[data-skin=night] .tile .nm{color:#ece6ff!important}
+body[data-skin=night] .tile[aria-pressed=true]{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 35%,#241e4e),#17132f)!important;box-shadow:0 0 0 2px var(--c),0 0 24px color-mix(in srgb,var(--c) 60%,transparent)!important}
+body[data-skin=night] .tile.tool svg path{stroke:#ece6ff}
+body[data-skin=night] .buddy{background:linear-gradient(100deg,#2a2160,#1d1840)!important;box-shadow:0 0 0 1px #4a3f8a,0 10px 30px #00000060!important}
+body[data-skin=night] .buddy>div{background:#ece6ff}
+body[data-skin=night] .buddy>div:before{border-right-color:#ece6ff}
+body[data-skin=night] .buddy p{color:#221c3a}
+body[data-skin=night] .rail .tool-label{background:#3a3366}
+body[data-skin=night] .detail{background:#2a2452;color:var(--ink)}body[data-skin=night] .detail p{color:#c9c2e8}
+body[data-skin=night] .slot{background:#241e4e!important;border-color:#3a3366}
+body[data-skin=night] .ban{background:radial-gradient(ellipse at 50% 0,#3a2a78,transparent 60%),#1d1840!important;border-color:#5a4ba8!important;color:var(--ink)}
+body[data-skin=night] .ban .memo{color:var(--ink)}
+body[data-skin=night] .toast{background:#1d1840f0!important;border-color:#5a4ba8!important;color:var(--ink)}
+body[data-skin=night] .story{background:#0d0b1fb0!important}
+body[data-skin=night] dialog{background:#1d1840;color:var(--ink)}
+body[data-skin=night] .lab-tag{color:var(--sub)}
+body[data-skin=night] .tile[data-k=C]{--c:#9a97b8}
+
+/* ═══════════ D スプラッシュ ═══════════ */
+body[data-skin=splash]{--ink:#24222e;--sub:#5e5b6c;--gold:#f0731c;background:var(--page-splat) center/cover no-repeat,#fffefb!important}
+body[data-skin=splash] .logo b{background:none;color:#24222e;-webkit-text-fill-color:currentColor;font-weight:900}
+body[data-skin=splash] .logo svg{background:#24222e!important;box-shadow:3px 3px 0 #e8247a}
+body[data-skin=splash] .mis,body[data-skin=splash] .ib,body[data-skin=splash] #eventmode,body[data-skin=splash] #fullscreen,body[data-skin=splash] .materials,body[data-skin=splash] .dex,body[data-skin=splash] .skin-pick,body[data-skin=splash] .cap{background:#fff!important;border:2.5px solid #24222e!important;box-shadow:4px 4px 0 #24222e!important}
+body[data-skin=splash] .mis:before{background:linear-gradient(#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a);width:8px}
+body[data-skin=splash] .mis .no{background:#f2e42a;color:#24222e}
+body[data-skin=splash] .ring .p{stroke:#e8247a!important;filter:none}
+body[data-skin=splash] .navigation button[aria-pressed=true],body[data-skin=splash] #eventmode[aria-pressed=true],body[data-skin=splash] .skin-pick button[aria-pressed=true]{background:#e8247a!important;color:#fff!important;box-shadow:3px 3px 0 #24222e!important}
+body[data-skin=splash] .stage{background:#fffefb!important;border:3px solid #24222e!important;box-shadow:6px 6px 0 #24222e!important}
+body[data-skin=splash] .stage:after{display:none}
+body[data-skin=splash] .tile{background:var(--sp) center 38%/86% no-repeat,#fff!important;border:2.5px solid #24222e!important;box-shadow:3px 3px 0 #24222e!important}
+body[data-skin=splash] .tile:before{display:none}
+body[data-skin=splash] .tile b{color:#fff!important;text-shadow:-2px -2px 0 #24222e,2px -2px 0 #24222e,-2px 2px 0 #24222e,2px 2px 0 #24222e,0 3px 0 #24222e!important;font-weight:700}
+body[data-skin=splash] .tile .z{color:#24222e}
+body[data-skin=splash] .tile .nm{color:#24222e!important;background:#ffffffd8;border-radius:6px;left:6px;right:6px}
+body[data-skin=splash] .tile svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+body[data-skin=splash] .tile[aria-pressed=true]{transform:translate(-2px,-4px);box-shadow:5px 7px 0 #24222e!important;border-color:#24222e!important}
+body[data-skin=splash] .tile[aria-pressed=true]:after{background:#24222e}
+body[data-skin=splash] .buddy{background:linear-gradient(100deg,#c49ad6,#4fb8e3)!important;border:3px solid #24222e!important;box-shadow:5px 5px 0 #24222e!important}
+body[data-skin=splash] .buddy>div{border:2.5px solid #24222e;box-shadow:none}
+body[data-skin=splash] .buddy>div:before{border-right-color:#24222e}
+body[data-skin=splash] .buddy #help{background:#f2e42a!important;border:2.5px solid #24222e!important;color:#24222e;box-shadow:3px 3px 0 #24222e}
+body[data-skin=splash] .buddy #challenge{background:#fff;color:#24222e;border:2.5px solid #24222e!important}
+body[data-skin=splash] .sc{background:#24222e!important;border:3px solid #24222e!important;box-shadow:6px 6px 0 #e8247a!important}
+body[data-skin=splash] .ban{background:#fff!important;border:3px solid #24222e!important;box-shadow:8px 8px 0 #24222e!important}
+body[data-skin=splash] .primary{background:#e8247a;box-shadow:3px 3px 0 #24222e;border:2.5px solid #24222e}
+body[data-skin=splash] .bar i{background:linear-gradient(90deg,#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a)!important}
+
+/* ═══════════ E 黒渦騎士団（ネオンの舞台） ═══════════ */
+body[data-skin=knight]{--ink:#f4efff;--sub:#b9b0e6;--line:#3b2f7a;--gold:#ffb23f;--k-out:#0c0820;
+ background:radial-gradient(ellipse 60% 45% at 50% 0,#2d4fd6,transparent 70%),radial-gradient(ellipse 50% 40% at 50% 100%,#5a1f9a,transparent 70%),#170d3d!important;color:var(--ink)}
+/* 赤い幕 */
+body[data-skin=knight]:before,body[data-skin=knight]:after{content:'';position:fixed;top:0;bottom:0;width:14px;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,#7d0f1c 0 4px,#c02a35 4px 9px,#8f1622 9px 14px);box-shadow:0 0 18px #00000080}
+body[data-skin=knight]:before{left:0}body[data-skin=knight]:after{right:0}
+body[data-skin=knight] .app{position:relative;z-index:1}
+body[data-skin=knight] .logo b,body[data-skin=knight] .mis .tt,body[data-skin=knight] .hint b,body[data-skin=knight] .ban b,body[data-skin=knight] dialog h2,body[data-skin=knight] .dex h2{font-family:'Dela Gothic One','Zen Maru Gothic',sans-serif;font-weight:400;letter-spacing:.03em}
+body[data-skin=knight] .logo b{background:linear-gradient(#ffb23f,#ff6a1f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:5px var(--k-out);paint-order:stroke fill;filter:drop-shadow(2px 3px 0 #a64dff)}
+body[data-skin=knight] .logo span{color:#d9c8ff}
+body[data-skin=knight] .logo svg{background:radial-gradient(circle,#2a1c66,#0c0820)!important;box-shadow:0 0 0 2px #ff4fd8,0 0 14px #ff4fd8}
+body[data-skin=knight] .mis,body[data-skin=knight] .ib,body[data-skin=knight] #eventmode,body[data-skin=knight] #fullscreen,body[data-skin=knight] .materials,body[data-skin=knight] .dex,body[data-skin=knight] .skin-pick,body[data-skin=knight] .cap{background:#1e1550ee!important;border:3px solid var(--k-out)!important;box-shadow:inset 0 0 0 1.5px #ff4fd880,0 0 14px #ff4fd830,4px 4px 0 var(--k-out)!important;color:var(--ink)}
+body[data-skin=knight] .mis .tt{color:#fff}body[data-skin=knight] .mis .hh{color:#c9bdf5}
+body[data-skin=knight] .mis:before{background:linear-gradient(#ffb23f,#ff4fd8);width:8px;box-shadow:0 0 10px #ff4fd8}
+body[data-skin=knight] .mis .no{background:#ff4fd8;color:#fff;border:2px solid var(--k-out)}
+body[data-skin=knight] .ring circle{stroke:#3b2f7a}body[data-skin=knight] .ring .p{stroke:#3fe8ff!important;filter:drop-shadow(0 0 4px #3fe8ff)}body[data-skin=knight] .ring b{color:#fff}
+body[data-skin=knight] .ib svg path{stroke:#f4efff;fill:#f4efff}
+body[data-skin=knight] .navigation button{color:#c9bdf5}
+body[data-skin=knight] .navigation button[aria-pressed=true],body[data-skin=knight] #eventmode[aria-pressed=true],body[data-skin=knight] .skin-pick button[aria-pressed=true]{background:linear-gradient(#ff6ae0,#c22cb0)!important;color:#fff!important;border:2.5px solid var(--k-out)!important;box-shadow:0 0 14px #ff4fd8a0,3px 3px 0 var(--k-out)!important}
+body[data-skin=knight] .lab-tag{color:#c9bdf5}
+body[data-skin=knight] .stage{background:#140a35!important;border:4px solid var(--k-out)!important;box-shadow:0 0 0 2px #3fe8ff,0 0 30px #3fe8ff50,6px 8px 0 var(--k-out)!important}
+body[data-skin=knight] .stage:after{border-color:#ff4fd840!important}
+body[data-skin=knight] .cap strong{color:#fff}body[data-skin=knight] .cap span{color:#c9bdf5}
+body[data-skin=knight] .hint b{color:#fff!important;-webkit-text-stroke:6px var(--k-out);paint-order:stroke fill;text-shadow:0 0 24px #3fe8ff!important}
+body[data-skin=knight] .hint p{color:#bff7ff!important}
+/* タイル：光る台座のカード */
+body[data-skin=knight] .tile{background:radial-gradient(ellipse 70% 22% at 50% 88%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%),linear-gradient(#2a1e66,#160e3c)!important;border:3px solid var(--k-out)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),3px 4px 0 var(--k-out)!important}
+body[data-skin=knight] .tile:before{display:none}
+body[data-skin=knight] .tile b{font-family:'Dela Gothic One',Outfit,sans-serif;font-weight:400;color:color-mix(in srgb,var(--c) 55%,white);-webkit-text-stroke:4px var(--k-out);paint-order:stroke fill;text-shadow:0 0 16px var(--c)!important}
+body[data-skin=knight] .tile[data-k=C]{--c:#a9a6d0}
+body[data-skin=knight] .tile .z{color:#c9bdf5}
+body[data-skin=knight] .tile .nm{color:#fff!important}
+body[data-skin=knight] .tile.tool svg path{stroke:#f4efff}
+body[data-skin=knight] .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c),0 0 22px color-mix(in srgb,var(--c) 70%,transparent),3px 6px 0 var(--k-out)!important;transform:translateY(-4px)}
+body[data-skin=knight] .tile[aria-pressed=true]:after{border:2px solid var(--k-out)}
+body[data-skin=knight] .rail .tool-label{background:#ff4fd860}
+/* 相棒：ふきだしはマンガ風 */
+body[data-skin=knight] .buddy{background:linear-gradient(100deg,#3a1f9a,#1e1550 60%)!important;border:3px solid var(--k-out)!important;box-shadow:inset 0 0 0 1.5px #3fe8ff70,4px 5px 0 var(--k-out)!important}
+body[data-skin=knight] .buddy>div{background:#fff;border:3px solid var(--k-out);box-shadow:none}
+body[data-skin=knight] .buddy>div:before{border-right-color:var(--k-out)}
+body[data-skin=knight] .buddy p{color:#1a1236}
+body[data-skin=knight] .buddy-name{color:#a43cc8!important}
+body[data-skin=knight] .buddy #help{background:linear-gradient(#ffc45a,#ff8a1f)!important;border:3px solid var(--k-out)!important;color:#2a1200;box-shadow:3px 3px 0 var(--k-out)!important}
+body[data-skin=knight] .buddy #challenge{color:#bff7ff;background:transparent;border:2px solid #3fe8ff80!important}
+body[data-skin=knight] .sc{background:repeating-linear-gradient(#ffffff06 0 2px,transparent 2px 4px),linear-gradient(#1f3fb8,#2a1270)!important;border:3px solid var(--k-out)!important;box-shadow:0 0 0 2px #3fe8ff,0 0 30px #3fe8ff70,6px 6px 0 var(--k-out)!important}
+body[data-skin=knight] .who{color:#ffb23f}
+body[data-skin=knight] .story{background:#0c0820a0!important}
+body[data-skin=knight] .ban{background:radial-gradient(ellipse at 50% 0,#3a1f9a,transparent 60%),#1e1550!important;border:3px solid var(--k-out)!important;box-shadow:0 0 0 2px #ff4fd8,0 0 40px #ff4fd860,8px 8px 0 var(--k-out)!important;color:var(--ink)}
+body[data-skin=knight] .ban b{color:#fff;-webkit-text-stroke:5px var(--k-out);paint-order:stroke fill}
+body[data-skin=knight] .ban .memo{color:var(--ink)}
+body[data-skin=knight] .primary{background:linear-gradient(#ff6ae0,#c22cb0);border:3px solid var(--k-out);box-shadow:3px 4px 0 var(--k-out)}
+body[data-skin=knight] .toast{background:#1e1550f0!important;border:3px solid var(--k-out)!important;box-shadow:0 0 0 2px #3fe8ff,0 0 24px #3fe8ff60!important;color:var(--ink)}
+body[data-skin=knight] .detail{background:#2a1e66;color:var(--ink)}body[data-skin=knight] .detail p{color:#d0c8f0}
+body[data-skin=knight] .slot{background:#241a5a!important;border:2px solid var(--k-out)}
+body[data-skin=knight] .bar{background:#2a1e66!important}body[data-skin=knight] .bar i{background:linear-gradient(90deg,#3fe8ff,#ff4fd8)!important}
+body[data-skin=knight] dialog{background:#1e1550;color:var(--ink);border:3px solid var(--k-out)}
+/* fixes */
+body[data-skin=knight] .logo b{background:none!important;color:#ffb23f!important;-webkit-text-fill-color:#ffb23f;-webkit-text-stroke:4px var(--k-out);paint-order:stroke fill;filter:drop-shadow(2px 3px 0 #a64dff)}
+body[data-skin=splash] .tile{background:var(--sp) center 34%/70% no-repeat,#fff!important}
+body[data-skin=splash] .tile .nm{left:0;right:0;white-space:nowrap;background:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+
+/* ═══════════ F 騎士団×ペンキ（E の上に重ねる） ═══════════ */
+body[data-skin=knight][data-paint=true]{background:var(--page-splat-dark) center/cover no-repeat,radial-gradient(ellipse 60% 45% at 50% 0,#2d4fd6,transparent 70%),radial-gradient(ellipse 50% 40% at 50% 100%,#5a1f9a,transparent 70%),#170d3d!important}
+body[data-skin=knight][data-paint=true] .tile{background:var(--sp) center 36%/66% no-repeat,radial-gradient(ellipse 70% 22% at 50% 88%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%),linear-gradient(#2a1e66,#160e3c)!important}
+body[data-skin=knight][data-paint=true] .tile b{color:#fff;text-shadow:none!important}
+body[data-skin=knight][data-paint=true] .tile svg{filter:drop-shadow(0 0 2px #0c0820) drop-shadow(0 0 2px #0c0820)}
+body[data-skin=knight][data-paint=true] .mis:before{background:linear-gradient(#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a)}
+body[data-skin=knight][data-paint=true] .bar i{background:linear-gradient(90deg,#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a)!important}

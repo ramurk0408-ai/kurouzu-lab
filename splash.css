@@ -1,0 +1,30 @@
+/* スプラッシュ：白地にカラフルなペンキ。visual.css の上に重ねる */
+body[data-skin=splash]{--ink:#24222e;--sub:#5e5b6c;--gold:#f0731c;background:var(--page-splat) center/cover no-repeat,#fffefb!important}
+body[data-skin=splash] .logo b{background:none;color:#24222e;-webkit-text-fill-color:currentColor;font-weight:900}
+body[data-skin=splash] .logo svg{background:#24222e!important;box-shadow:3px 3px 0 #e8247a}
+body[data-skin=splash] .mis,body[data-skin=splash] .ib,body[data-skin=splash] #eventmode,body[data-skin=splash] #fullscreen,body[data-skin=splash] .materials,body[data-skin=splash] .dex,body[data-skin=splash] .cap{background:#fff!important;border:2.5px solid #24222e!important;box-shadow:4px 4px 0 #24222e!important}
+body[data-skin=splash] .mis:before{background:linear-gradient(#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a);width:8px}
+body[data-skin=splash] .mis .no{background:#f2e42a;color:#24222e}
+body[data-skin=splash] .ring .p{stroke:#e8247a!important;filter:none}
+body[data-skin=splash] .navigation button[aria-pressed=true],body[data-skin=splash] #eventmode[aria-pressed=true],body[data-skin=splash] .skin-pick button[aria-pressed=true]{background:#e8247a!important;color:#fff!important;box-shadow:3px 3px 0 #24222e!important}
+body[data-skin=splash] .stage{background:#fffefb!important;border:3px solid #24222e!important;box-shadow:6px 6px 0 #24222e!important}
+body[data-skin=splash] .stage:after{display:none}
+body[data-skin=splash] .tile{background:var(--sp) center 38%/86% no-repeat,#fff!important;border:2.5px solid #24222e!important;box-shadow:3px 3px 0 #24222e!important}
+body[data-skin=splash] .tile:before{display:none}
+body[data-skin=splash] .tile b{color:#fff!important;text-shadow:-2px -2px 0 #24222e,2px -2px 0 #24222e,-2px 2px 0 #24222e,2px 2px 0 #24222e,0 3px 0 #24222e!important;font-weight:700}
+body[data-skin=splash] .tile .z{color:#24222e}
+body[data-skin=splash] .tile .nm{color:#24222e!important;background:#ffffffd8;border-radius:6px;left:6px;right:6px}
+body[data-skin=splash] .tile svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+body[data-skin=splash] .tile[aria-pressed=true]{transform:translate(-2px,-4px);box-shadow:5px 7px 0 #24222e!important;border-color:#24222e!important}
+body[data-skin=splash] .tile[aria-pressed=true]:after{background:#24222e}
+body[data-skin=splash] .buddy{background:linear-gradient(100deg,#c49ad6,#4fb8e3)!important;border:3px solid #24222e!important;box-shadow:5px 5px 0 #24222e!important}
+body[data-skin=splash] .buddy>div{border:2.5px solid #24222e;box-shadow:none}
+body[data-skin=splash] .buddy>div:before{border-right-color:#24222e}
+body[data-skin=splash] .buddy #help{background:#f2e42a!important;border:2.5px solid #24222e!important;color:#24222e;box-shadow:3px 3px 0 #24222e}
+body[data-skin=splash] .buddy #challenge{background:#fff;color:#24222e;border:2.5px solid #24222e!important}
+body[data-skin=splash] .sc{background:#24222e!important;border:3px solid #24222e!important;box-shadow:6px 6px 0 #e8247a!important}
+body[data-skin=splash] .ban{background:#fff!important;border:3px solid #24222e!important;box-shadow:8px 8px 0 #24222e!important}
+body[data-skin=splash] .primary{background:#e8247a;box-shadow:3px 3px 0 #24222e;border:2.5px solid #24222e}
+body[data-skin=splash] .bar i{background:linear-gradient(90deg,#4fb8e3,#a5cc3f,#f2e42a,#f0731c,#e8247a)!important}
+body[data-skin=splash] .tile{background:var(--sp) center 34%/70% no-repeat,#fff!important}
+body[data-skin=splash] .tile .nm{left:0;right:0;white-space:nowrap;background:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
